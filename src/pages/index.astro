@@ -1,24 +1,6 @@
 ---
 import Base from "../layouts/Base.astro";
 import MeshMap from "../components/MeshMap.astro";
-
-const steps = [
-    {
-        n: "01",
-        title: "Small radios",
-        body: "Meshtastic devices are inexpensive, low-power LoRa radios that pair with a phone and send short text messages over long distances.",
-    },
-    {
-        n: "02",
-        title: "Every node relays",
-        body: "Each radio rebroadcasts messages it hears, so a message hops from node to node until it reaches its destination.",
-    },
-    {
-        n: "03",
-        title: "No towers required",
-        body: "The mesh doesn't depend on cell service, internet, or the power grid, so it keeps working when those go down.",
-    },
-];
 ---
 
 <Base title="Albemarle Mesh">
@@ -46,15 +28,11 @@ const steps = [
 
     <section id="how-it-works" class="border-b border-line bg-paper scroll-mt-16">
         <div class="mx-auto max-w-[1600px] px-6 lg:px-12 2xl:px-16 py-20">
-            <h2 class="label text-moss mb-8">How it works</h2>
-            <div class="grid md:grid-cols-3 gap-px bg-line border border-line">
-                {steps.map((s) => (
-                    <div class="bg-paper p-8">
-                        <span class="text-sm font-semibold text-signal tabular-nums">{s.n}</span>
-                        <h3 class="display text-2xl leading-tight mt-2">{s.title}</h3>
-                        <p class="mt-3 text-ink/80 leading-relaxed">{s.body}</p>
-                    </div>
-                ))}
+            <h2 class="label text-moss mb-10">How it works</h2>
+            <div class="max-w-4xl 2xl:max-w-5xl space-y-8 text-2xl sm:text-3xl 2xl:text-4xl leading-snug text-ink/80 [&_strong]:font-semibold [&_strong]:text-ink [&_mark]:bg-signal/15 [&_mark]:text-ink [&_mark]:font-semibold [&_mark]:px-1 [&_mark]:rounded [&_mark]:box-decoration-clone">
+                <p>A <strong>Meshtastic radio</strong> is a small box that runs on a battery. It connects to <strong>your phone</strong>, so you can send short text messages to other people with radios. You <mark>don't need cell service</mark>.</p>
+                <p>When a radio hears a message, it <strong>sends it on</strong> to the next radio. It's like <mark>passing a note down a row of desks</mark>. Your message <strong>hops from radio to radio</strong> until it gets where it's going.</p>
+                <p>The radios don't need <strong>cell towers, Wi-Fi, or power lines</strong>. So if a big storm knocks those out, you can <mark>still send messages</mark>.</p>
             </div>
         </div>
     </section>
