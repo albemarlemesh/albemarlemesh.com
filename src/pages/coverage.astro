@@ -1,0 +1,49 @@
+---
+import Base from "../layouts/Base.astro";
+import Prose from "../components/Prose.astro";
+
+const tools = [
+    {
+        name: "MeshView",
+        href: "https://meshview.albemarlemesh.com/",
+        title: "Live map",
+        body: "See where nodes are on a map and watch packets as gateways hear them.",
+        cta: "Open MeshView",
+    },
+    {
+        name: "Malla",
+        href: "https://malla.albemarlemesh.com/",
+        title: "Network stats",
+        body: "Browse nodes and packets, and dig into signal and network details.",
+        cta: "Open Malla",
+    },
+];
+---
+
+<Base title="Coverage | Albemarle Mesh" description="See the Albemarle Mesh on a live map and browse network stats.">
+    <section class="mx-auto max-w-[1600px] px-6 lg:px-12 2xl:px-16 pt-16 pb-24 lg:pt-24 grid lg:grid-cols-[minmax(0,1fr)_minmax(0,65ch)] gap-x-16 gap-y-10">
+        <div class="lg:sticky lg:top-28 self-start">
+            <p class="label text-moss mb-3">Network</p>
+            <h1 class="display text-5xl sm:text-6xl 2xl:text-7xl leading-[1.05]">See the <span class="text-signal">coverage</span></h1>
+        </div>
+        <div>
+            <div class="grid sm:grid-cols-2 gap-4 max-w-prose">
+                {tools.map((tool) => (
+                    <a href={tool.href} class="group rounded-lg border border-line bg-paper p-6 hover:border-ink transition-colors">
+                        <p class="label text-moss">{tool.name}</p>
+                        <h2 class="mt-2 text-2xl font-semibold tracking-[-0.01em]">{tool.title}</h2>
+                        <p class="mt-3 text-ink/80 leading-relaxed">{tool.body}</p>
+                        <p class="mt-5 font-medium group-hover:text-signal transition-colors">{tool.cta} &rarr;</p>
+                    </a>
+                ))}
+            </div>
+            <div class="mt-12">
+                <Prose>
+                    <h2>What the maps show</h2>
+                    <p>Both tools show what our internet-connected gateways hear. A radio only appears after a gateway receives its packets, and only shows on the map if it shares its position. Radios that never reach a gateway are still part of the mesh, but they won't show up here.</p>
+                    <p>To put your radio on the map, follow <a href="/radio-setup/#coverage-map">Help map local coverage</a> in the radio setup guide.</p>
+                </Prose>
+            </div>
+        </div>
+    </section>
+</Base>
